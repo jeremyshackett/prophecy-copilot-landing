@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prophecy Gov vs Microsoft Copilot — Two very different jobs</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'dark-green':       '#02291F',
+          'dark-green-light': '#04382B',
+          'dark-green-mid':   '#064A38',
+          'dark-green-edge':  '#0A5843',
+          'prophecy-green':   '#116911',
+          'prophecy-lit':     '#1A8A1A',
+          'lime-brand':       '#B2DB5E',
+          'lime-light':       '#C8E88A',
+          'lime-bright':      '#D4F076',
+          'light-green':      '#CCE5CD',
+          'cream':            '#FFFCF7',
+          'cream-dim':        '#F6F2EA',
+          'ink':              '#0B1410',
+          'ms-blue':          '#0078D4',
+          'ms-blue-light':    '#50A3DA',
+          'ms-blue-bg':       '#E9F1FA',
+          'ms-ink':           '#1E3A5F',
+          'ms-slate':         '#5B6B7F',
+        },
+        fontFamily: {
+          sans:  ['"Helvetica Neue"', 'Helvetica', 'Arial', 'system-ui', 'sans-serif'],
+          serif: ['"Instrument Serif"', 'serif'],
+          mono:  ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+        },
+        boxShadow: {
+          'glow-lime':   '0 0 30px rgba(178, 219, 94, 0.45)',
+          'glow-green':  '0 0 40px rgba(17, 105, 17, 0.55)',
+          'glow-blue':   '0 0 30px rgba(0, 120, 212, 0.35)',
+          'deep':        '0 30px 80px -20px rgba(2, 41, 31, 0.45), 0 12px 24px -12px rgba(2, 41, 31, 0.25)',
+          'card':        '0 2px 6px rgba(2, 41, 31, 0.06), 0 12px 24px -12px rgba(2, 41, 31, 0.15)',
+          'ms-card':     '0 1px 2px rgba(30, 58, 95, 0.06), 0 10px 24px -12px rgba(30, 58, 95, 0.18)'
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  /* ====== Base ====== */
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    background: #FFFCF7;
+    color: #0B1410;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection { background: #B2DB5E; color: #02291F; }
+
+  /* ====== Shared grid backgrounds ====== */
+  .grid-bg-dark {
+    background-image:
+      linear-gradient(rgba(178, 219, 94, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(178, 219, 94, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .grid-bg-light {
+    background-image:
+      linear-gradient(rgba(2, 41, 31, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(2, 41, 31, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .dot-bg-dark {
+    background-image: radial-gradient(rgba(178, 219, 94, 0.18) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .dot-bg-light {
+    background-image: radial-gradient(rgba(2, 41, 31, 0.12) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  /* ====== Typography helpers ====== */
+  .eyebrow {
+    font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.18em; color: #116911;
+  }
+  .eyebrow-inv { color: #B2DB5E; }
+  .serif-italic { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  /* ====== Brand lockup ====== */
+  .brand-logo {
+    width: 36px; height: 36px; border-radius: 9px;
+    background: #116911; display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 4px 16px rgba(17,105,17,0.35);
+  }
+
+  /* ====== Section separator ====== */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(2,41,31,0.18), transparent);
+  }
+
+  /* ====== Buttons ====== */
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 20px; border-radius: 10px;
+    background: #116911; color: #fff;
+    font-weight: 600; font-size: 0.88rem;
+    cursor: pointer; border: none;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(17,105,17,0.25), inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+  .btn-primary:hover {
+    background: #1A8A1A; transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(17,105,17,0.35);
+  }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 10px;
+    background: transparent; color: #064A38;
+    font-weight: 500; font-size: 0.85rem; cursor: pointer;
+    border: 1px solid rgba(17,105,17,0.22);
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { background: rgba(17,105,17,0.06); border-color: rgba(17,105,17,0.4); }
+
+  .num-badge {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, #B2DB5E, #C8E88A);
+    color: #02291F;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px; font-weight: 500;
+    box-shadow: 0 4px 12px rgba(178,219,94,0.35), inset 0 1px 0 rgba(255,255,255,0.4);
+    flex-shrink: 0;
+  }
+
+  /* ====== Hero stack visuals ====== */
+  .ms-tile {
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ffffff, #f4f9fe);
+    border: 1px solid rgba(0, 120, 212, 0.18);
+    box-shadow: 0 1px 2px rgba(30, 58, 95, 0.06), 0 8px 20px -12px rgba(30, 58, 95, 0.25);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.25, 1), box-shadow 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .ms-tile:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 6px 14px rgba(30,58,95,0.1), 0 14px 30px -14px rgba(0,120,212,0.3);
+  }
+  .ms-tile::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at top right, rgba(0,120,212,0.08), transparent 60%);
+    pointer-events: none;
+  }
+
+  .prophecy-file {
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(255,252,247,0.04), rgba(178,219,94,0.08));
+    border: 1px solid rgba(178, 219, 94, 0.25);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.25, 1), box-shadow 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .prophecy-file:hover {
+    transform: translateY(-3px) scale(1.015);
+    border-color: rgba(178, 219, 94, 0.55);
+    box-shadow: 0 10px 28px -12px rgba(178, 219, 94, 0.35);
+  }
+
+  /* ====== Scope column visual ====== */
+  .scope-column {
+    position: relative;
+    padding: 28px;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .scope-column.copilot {
+    background: linear-gradient(180deg, #F4F9FE, #E9F1FA);
+    border: 1px solid rgba(0,120,212,0.18);
+  }
+  .scope-column.prophecy {
+    background: linear-gradient(180deg, #02291F, #04382B);
+    color: #FFFCF7;
+    border: 1px solid rgba(178,219,94,0.2);
+  }
+
+  /* ====== Scenario panes ====== */
+  .scenario-pane {
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    min-height: 580px;
+  }
+  .scenario-pane.copilot {
+    background: #ffffff;
+    border: 1px solid #D9E6F2;
+    box-shadow: 0 20px 40px -20px rgba(30,58,95,0.15);
+  }
+  .scenario-pane.prophecy {
+    background: #FFFCF7;
+    border: 1px solid rgba(17,105,17,0.18);
+    box-shadow: 0 30px 60px -20px rgba(2,41,31,0.28);
+  }
+  .scenario-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.82rem; font-weight: 600;
+  }
+  .scenario-head.copilot {
+    background: linear-gradient(90deg, #F4F9FE, #ffffff);
+    color: #1E3A5F;
+  }
+  .scenario-head.prophecy {
+    background: linear-gradient(135deg, #02291F, #04382B);
+    color: #FFFCF7;
+  }
+  .scenario-body {
+    flex: 1;
+    padding: 22px;
+    font-size: 0.88rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .typing-cursor::after {
+    content: '▎';
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+  }
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  /* ====== Site plan image (site plan with gravel access arrow) ====== */
+  .siteplan {
+    position: relative;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #FDFBF6, #F3EEE3);
+    border: 1px solid #E2D9C3;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+  }
+  .siteplan-field {
+    position: absolute; inset: 12% 18% 22% 18%;
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(180, 212, 108, 0.25) 0 6px,
+      rgba(180, 212, 108, 0.45) 6px 12px);
+    border: 1.5px solid #6F9A48;
+    border-radius: 6px;
+  }
+  .siteplan-diamond {
+    position: absolute;
+    top: 30%; left: 32%;
+    width: 36%; height: 45%;
+    border: 1.5px solid #8B6F3D;
+    transform: rotate(45deg);
+    background: rgba(200, 170, 120, 0.25);
+  }
+  .siteplan-road {
+    position: absolute; left: -4%; right: -4%; bottom: 6%;
+    height: 5%;
+    background: #E5E0D2;
+    border-top: 1px dashed #B5A983;
+    border-bottom: 1px dashed #B5A983;
+  }
+  .siteplan-gravel {
+    position: absolute;
+    left: 68%; bottom: 14%;
+    width: 22%; height: 14%;
+    background: repeating-linear-gradient(135deg, #C7A473 0 3px, #B58E5C 3px 6px);
+    border: 1.5px solid #8B6F3D;
+    border-radius: 2px;
+  }
+  .siteplan-arrow {
+    position: absolute;
+    left: 62%; bottom: 30%;
+    font-family: 'Instrument Serif', serif;
+    font-size: 0.75rem;
+    color: #8B6F3D;
+    font-style: italic;
+    white-space: nowrap;
+    opacity: 0;
+  }
+  .siteplan-arrow::before {
+    content: '→';
+    font-size: 1.2rem;
+    margin-right: 3px;
+  }
+  .siteplan-title {
+    position: absolute;
+    top: 6px; left: 10px;
+    font-family: 'Instrument Serif', serif;
+    font-size: 0.75rem;
+    color: #6B5A32;
+    font-style: italic;
+  }
+  .siteplan-stamp {
+    position: absolute;
+    top: 6px; right: 10px;
+    font-size: 9px;
+    color: #8B6F3D;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .siteplan-highlight {
+    position: absolute;
+    border: 2px solid #B2DB5E;
+    border-radius: 6px;
+    box-shadow: 0 0 0 4px rgba(178,219,94,0.35), 0 0 18px rgba(178,219,94,0.55);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ====== Citation examples ====== */
+  .cite-bottom {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    color: #5B6B7F;
+    padding: 6px 10px;
+    background: #F4F9FE;
+    border: 1px solid #D9E6F2;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 6px; margin-bottom: 6px;
+  }
+  .cite-inline {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 18px; height: 18px;
+    padding: 0 5px;
+    margin: 0 2px;
+    border-radius: 4px;
+    background: #B2DB5E;
+    color: #02291F;
+    font-size: 11px; font-weight: 700;
+    font-family: inherit;
+    vertical-align: 1px;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.18s ease-out;
+  }
+  .cite-inline:hover {
+    background: #D4F076;
+    transform: scale(1.1);
+  }
+
+  /* ====== Verdict row ====== */
+  .verdict-stat {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(178,219,94,0.08);
+    border: 1px solid rgba(178,219,94,0.22);
+    font-size: 0.86rem;
+  }
+
+  /* ====== Match grid ====== */
+  .fit-card {
+    border-radius: 16px;
+    padding: 22px;
+    position: relative;
+    transition: transform 0.3s;
+  }
+  .fit-card:hover { transform: translateY(-3px); }
+  .fit-card.copilot {
+    background: linear-gradient(180deg, #F4F9FE, #ffffff);
+    border: 1px solid #D9E6F2;
+  }
+  .fit-card.prophecy {
+    background: linear-gradient(180deg, rgba(17,105,17,0.08), rgba(178,219,94,0.04));
+    border: 1px solid rgba(17,105,17,0.22);
+  }
+
+  .fit-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(0,0,0,0.08);
+    font-size: 0.88rem;
+  }
+  .fit-row:last-child { border-bottom: none; }
+  .fit-dot {
+    width: 18px; height: 18px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .fit-dot.yes { background: #116911; color: #fff; }
+  .fit-dot.copilot-yes { background: #0078D4; color: #fff; }
+  .fit-dot.no { background: #E2E8F0; color: #64748B; }
+
+  /* ====== Quote tiles ====== */
+  .quote-tile {
+    border-radius: 14px;
+    padding: 22px 24px;
+    background: rgba(255,252,247,0.06);
+    border: 1px solid rgba(178,219,94,0.18);
+    position: relative;
+  }
+  .quote-tile::before {
+    content: '"';
+    position: absolute;
+    top: -8px; left: 12px;
+    font-family: 'Instrument Serif', serif;
+    font-size: 64px;
+    line-height: 1;
+    color: rgba(178,219,94,0.5);
+  }
+
+  /* ====== Pricing ====== */
+  .ms-seat {
+    display: inline-flex; flex-direction: column; align-items: center;
+    width: 34px; height: 40px;
+    border-radius: 7px;
+    background: #EFF5FB;
+    border: 1px solid #C7DBEC;
+    color: #5B6B7F;
+    font-size: 14px;
+    padding-top: 6px;
+    position: relative;
+    cursor: default;
+    transition: all 0.35s;
+  }
+  .ms-seat.active {
+    background: #0078D4;
+    color: white;
+    border-color: #0078D4;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0,120,212,0.35);
+  }
+  .ms-seat::before {
+    content: '';
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.55;
+    margin-bottom: 2px;
+  }
+  .ms-seat::after {
+    content: '';
+    width: 22px; height: 10px;
+    border-radius: 6px 6px 0 0;
+    background: currentColor;
+    opacity: 0.55;
+  }
+
+  /* ====== Reveal classes ====== */
+  [data-anim="fade-up"] { opacity: 0; transform: translateY(30px); }
+  [data-anim="scale-in"] { opacity: 0; transform: scale(0.92); }
+  [data-anim="fade"] { opacity: 0; }
+
+  /* ====== Scrollbar ====== */
+  .thin-scroll::-webkit-scrollbar { width: 6px; }
+  .thin-scroll::-webkit-scrollbar-thumb { background: rgba(17,105,17,0.3); border-radius: 3px; }
+  .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+
+  button { cursor: pointer; }
+  button:focus-visible { outline: 2px solid #B2DB5E; outline-offset: 2px; }
+</style>
+</head>
+<body class="bg-cream text-ink">
+
+<!-- ================= NAV ================= -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-dark-green/95 backdrop-blur-lg border-b border-white/5">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2.5">
+      <div class="brand-logo">
+        <svg viewBox="0 0 100 100" class="w-7 h-7" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="28" r="10" fill="#fff"/>
+          <path d="M50 42 L30 78 L42 78 L50 58 L58 78 L70 78 Z" fill="#fff"/>
+          <path d="M24 68 L50 42 L76 68" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="text-white text-[1.05rem] font-bold tracking-tight">
+        Prophecy <span class="text-light-green">Gov</span>
+      </div>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-white/70 text-sm">
+      <a href="#s1" class="hover:text-lime-brand transition">What each sees</a>
+      <a href="#s2" class="hover:text-lime-brand transition">The gravel test</a>
+      <a href="#s3" class="hover:text-lime-brand transition">Citations</a>
+      <a href="#s4" class="hover:text-lime-brand transition">Side by side</a>
+      <a href="#s5" class="hover:text-lime-brand transition">Price</a>
+    </div>
+    <a href="#s2" class="px-4 py-2 bg-prophecy-green hover:bg-prophecy-lit text-white text-sm font-semibold rounded-lg transition">See the test →</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section id="top" class="relative min-h-screen flex items-center overflow-hidden bg-dark-green text-cream pt-16">
+  <div class="absolute inset-0 grid-bg-dark opacity-80"></div>
+  <div class="absolute -top-1/3 right-[-15%] w-[70%] h-[120%] rounded-full pointer-events-none"
+       style="background: radial-gradient(circle at center, rgba(17,105,17,0.3), transparent 65%);"></div>
+  <div class="absolute bottom-0 left-0 right-0 h-40 pointer-events-none"
+       style="background: linear-gradient(to bottom, transparent, rgba(255,252,247,0.04));"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-8 py-24 grid md:grid-cols-[1.15fr_1fr] gap-12 items-center w-full">
+    <div>
+      <div class="eyebrow eyebrow-inv mb-6" data-anim="fade-up">Prophecy Gov · vs · Microsoft Copilot</div>
+      <h1 class="text-[clamp(2.3rem,5.8vw,4.7rem)] leading-[1.02] font-bold tracking-tight" data-anim="fade-up">
+        <span class="text-cream/40 font-medium">Copilot reads your email.</span><br>
+        <span class="text-lime-brand">Prophecy reads your city.</span>
+      </h1>
+      <p class="mt-7 text-cream/70 text-lg leading-relaxed max-w-xl" data-anim="fade-up">
+        Two AI assistants. One sits inside Microsoft 365. The other digests your actual city records &mdash;
+        scanned plans, council minutes, meeting videos &mdash; so staff can defend the answer in public.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3" data-anim="fade-up">
+        <a href="#s1" class="btn-primary">See what each one sees</a>
+        <a href="#s2" class="btn-ghost" style="color: #B2DB5E; border-color: rgba(178,219,94,0.3);">Watch the gravel test</a>
+      </div>
+    </div>
+
+    <!-- Hero visual: two stacks - M365 shallow vs. Prophecy deep -->
+    <div class="relative w-full max-w-[520px] mx-auto flex flex-col gap-10" id="hero-visual">
+
+      <!-- Copilot: thin M365 ribbon -->
+      <div class="relative">
+        <div class="flex items-baseline justify-between mb-2.5">
+          <div class="text-xs text-cream/50 font-medium tracking-wide">Microsoft Copilot</div>
+          <div class="text-[10px] text-cream/35 font-mono">reads the M365 layer</div>
+        </div>
+        <div class="relative h-[74px] rounded-xl bg-gradient-to-r from-ms-blue/20 via-white/10 to-ms-blue/20 border border-white/10 flex items-center justify-between gap-2 px-4 overflow-hidden"
+             id="hero-ms-ribbon">
+          <!-- filled in by JS -->
+        </div>
+        <div class="mt-2 flex items-center gap-2 text-[10px] text-cream/40 font-mono">
+          <span>↔</span><span>email · teams · word · excel · powerpoint</span>
+        </div>
+      </div>
+
+      <!-- Prophecy: deep stack -->
+      <div class="relative">
+        <div class="flex items-baseline justify-between mb-2.5">
+          <div class="text-xs text-lime-brand font-semibold tracking-wide">Prophecy Gov</div>
+          <div class="text-[10px] text-lime-brand/75 font-mono">reads a century of city records</div>
+        </div>
+        <div class="relative flex flex-col gap-1.5" id="hero-prp-stack">
+          <div class="h-12 rounded-md px-4 flex items-center gap-3 bg-gradient-to-r from-prophecy-lit to-prophecy-green border border-lime-brand/40 shadow-glow-green">
+            <div class="w-2 h-2 rounded-full bg-lime-brand"></div>
+            <span class="text-xs font-semibold text-cream flex-1">Meeting videos &amp; transcripts</span>
+            <span class="text-[10px] text-cream/60 font-mono">since 2015</span>
+          </div>
+          <div class="h-12 rounded-md px-4 flex items-center gap-3 bg-gradient-to-r from-prophecy-green to-dark-green-edge border border-lime-brand/30">
+            <div class="w-2 h-2 rounded-full bg-lime-light"></div>
+            <span class="text-xs font-semibold text-cream flex-1">Staff reports, minutes, agendas</span>
+            <span class="text-[10px] text-cream/60 font-mono">since 1998</span>
+          </div>
+          <div class="h-12 rounded-md px-4 flex items-center gap-3 bg-gradient-to-r from-dark-green-edge to-dark-green-light border border-lime-brand/25">
+            <div class="w-2 h-2 rounded-full bg-lime-light"></div>
+            <span class="text-xs font-semibold text-cream flex-1">Scanned PDFs, site plans, permits</span>
+            <span class="text-[10px] text-cream/60 font-mono">since 1974</span>
+          </div>
+          <div class="h-12 rounded-md px-4 flex items-center gap-3 bg-gradient-to-r from-dark-green-light to-dark-green-mid border border-lime-brand/20">
+            <div class="w-2 h-2 rounded-full bg-light-green/80"></div>
+            <span class="text-xs font-semibold text-cream flex-1">Budget, code, CIP, MOUs, FOIA</span>
+            <span class="text-[10px] text-cream/60 font-mono">since 1950</span>
+          </div>
+        </div>
+        <div class="mt-2 flex items-center gap-2 text-[10px] text-lime-brand/70 font-mono">
+          <span>↕</span><span>deep · cross-checked · cited to the exact sentence</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- scroll cue -->
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-cream/40 text-xs flex flex-col items-center gap-2">
+    <div>Keep scrolling</div>
+    <div class="w-px h-8 bg-gradient-to-b from-lime-brand/60 to-transparent"></div>
+  </div>
+</section>
+
+<!-- ================= S1: WHAT EACH ONE SEES ================= -->
+<section id="s1" class="relative bg-cream py-24 md:py-32 overflow-hidden">
+  <div class="absolute inset-0 dot-bg-light opacity-60 pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-8">
+    <div class="flex items-start gap-5 mb-16">
+      <div class="num-badge">1</div>
+      <div>
+        <div class="eyebrow mb-2">The scope difference</div>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight leading-[1.08] max-w-3xl">
+          Same job description.<br>
+          <span class="text-prophecy-green">Very different files.</span>
+        </h2>
+        <p class="mt-4 text-gray-500 max-w-2xl">
+          Copilot reads what&rsquo;s already inside Microsoft 365. Prophecy reads what&rsquo;s in your records vault.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8 items-stretch">
+      <!-- Copilot scope column -->
+      <div class="scope-column copilot" id="copilot-scope">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-md bg-ms-blue text-white text-sm font-bold flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>
+          </div>
+          <div>
+            <div class="text-ms-ink font-bold text-lg">Microsoft Copilot</div>
+            <div class="text-ms-slate text-sm">sees what&rsquo;s inside your Microsoft 365 tenant</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3" id="ms-tile-grid">
+          <!-- populated by JS -->
+        </div>
+        <div class="mt-6 pt-5 border-t border-blue-100 flex items-center gap-3 text-[11px] text-ms-slate">
+          <div class="flex-1 h-px bg-blue-100"></div>
+          <div class="mono whitespace-nowrap">top layer of the M365 stack</div>
+          <div class="flex-1 h-px bg-blue-100"></div>
+        </div>
+
+        <div class="mt-5 p-4 rounded-lg bg-white/80 border border-amber-200/80 text-[12px] text-amber-900">
+          <span class="font-semibold text-amber-900">Blind spots: </span>
+          scanned PDFs, meeting videos, and any record that lives outside the M365 tenant.
+        </div>
+      </div>
+
+      <!-- Prophecy scope column -->
+      <div class="scope-column prophecy relative" id="prophecy-scope">
+        <div class="absolute inset-0 grid-bg-dark opacity-80 pointer-events-none"></div>
+        <div class="relative">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-md bg-prophecy-green flex items-center justify-center">
+              <svg viewBox="0 0 100 100" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="28" r="10" fill="#fff"/>
+                <path d="M50 42 L30 78 L42 78 L50 58 L58 78 L70 78 Z" fill="#fff"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-cream font-bold text-lg">Prophecy Gov</div>
+              <div class="text-cream/60 text-sm">sees the files your city actually runs on</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3" id="prp-tile-grid">
+            <!-- populated by JS -->
+          </div>
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center gap-3 text-[11px] text-lime-brand/70">
+            <div class="flex-1 h-px bg-white/10"></div>
+            <div class="mono whitespace-nowrap">the full depth of local government</div>
+            <div class="flex-1 h-px bg-white/10"></div>
+          </div>
+
+          <div class="mt-5 p-4 rounded-lg bg-lime-brand/10 border border-lime-brand/30 text-[12px] text-cream/85">
+            <span class="font-semibold text-lime-brand">Why it matters: </span>
+            an answer has receipts &mdash; the staff report, the motion, and the plan it references.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ================= S2: THE GRAVEL TEST ================= -->
+<section id="s2" class="relative bg-dark-green text-cream py-24 md:py-32 overflow-hidden">
+  <div class="absolute inset-0 grid-bg-dark opacity-80 pointer-events-none"></div>
+  <div class="absolute top-20 -right-20 w-96 h-96 rounded-full pointer-events-none"
+       style="background: radial-gradient(circle, rgba(178,219,94,0.18), transparent 70%);"></div>
+
+  <div class="relative max-w-7xl mx-auto px-8">
+    <div class="flex items-start gap-5 mb-12">
+      <div class="num-badge">2</div>
+      <div>
+        <div class="eyebrow eyebrow-inv mb-2">A real test</div>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight leading-[1.08] text-cream max-w-3xl">
+          One question.<br>
+          <span class="text-lime-brand">A scanned site plan.</span>
+        </h2>
+        <p class="mt-4 text-cream/65 max-w-2xl">
+          The answer is on the drawing &mdash; as a hand-labeled arrow. Click <strong>Ask both</strong>.
+        </p>
+      </div>
+    </div>
+
+    <!-- Query bar -->
+    <div class="mb-6 p-4 rounded-xl bg-white/5 border border-white/10 flex items-center gap-3 backdrop-blur-sm">
+      <svg class="w-5 h-5 text-lime-brand/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <div class="flex-1 font-mono text-[13px] text-cream/80" id="gravel-query">&nbsp;</div>
+      <button class="btn-primary" id="gravel-run">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Ask both
+      </button>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+
+      <!-- Copilot pane -->
+      <div class="scenario-pane copilot" id="copilot-pane">
+        <div class="scenario-head copilot">
+          <div class="w-6 h-6 rounded-md bg-ms-blue text-white text-[10px] font-bold flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="w-3 h-3" fill="currentColor"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>
+          </div>
+          Microsoft Copilot · M365 Chat
+          <div class="ml-auto text-[10px] text-ms-slate font-mono px-2 py-0.5 rounded bg-ms-blue-bg">searching your tenant…</div>
+        </div>
+        <div class="scenario-body">
+          <div id="copilot-output" class="text-slate-700 leading-relaxed text-[0.9rem]"></div>
+          <div id="copilot-stats" class="mt-5 pt-5 border-t border-slate-100 hidden">
+            <div class="text-[10px] uppercase tracking-widest text-slate-400 font-bold mb-2">What staff got</div>
+            <div class="grid grid-cols-2 gap-y-2 gap-x-4 text-[12px]">
+              <div class="flex justify-between"><span class="text-slate-500">read the scanned plan</span><span class="text-red-600 font-mono">no</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">citation shows the picture</span><span class="text-red-600 font-mono">no</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">answer defensible in public</span><span class="text-red-600 font-mono">no</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">file linked</span><span class="text-slate-500 font-mono">filename only</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prophecy pane -->
+      <div class="scenario-pane prophecy" id="prophecy-pane">
+        <div class="scenario-head prophecy">
+          <div class="w-6 h-6 rounded-md bg-lime-brand text-dark-green text-[10px] font-bold flex items-center justify-center">P</div>
+          Prophecy Gov · Packet Analyst
+          <div class="ml-auto text-[10px] text-lime-brand/80 font-mono px-2 py-0.5 rounded bg-white/10 border border-lime-brand/20">reading the scanned PDF…</div>
+        </div>
+        <div class="scenario-body">
+          <!-- pipeline strip -->
+          <div class="flex items-center gap-1.5 mb-4 text-[10px] font-mono text-gray-500" id="prp-pipeline">
+            <span class="pipe-pill" data-step="read">Read the scan</span>
+            <span class="text-gray-300">›</span>
+            <span class="pipe-pill" data-step="parse">Find the picture</span>
+            <span class="text-gray-300">›</span>
+            <span class="pipe-pill" data-step="highlight">Highlight the answer</span>
+          </div>
+
+          <div id="prophecy-output" class="text-gray-800 leading-relaxed text-[0.9rem]"></div>
+
+          <!-- site plan render with highlight -->
+          <div class="siteplan mt-4" id="siteplan" style="opacity: 0;">
+            <div class="siteplan-title">Site Plan — Westside Fields</div>
+            <div class="siteplan-stamp">Sheet A-2 · 2019</div>
+            <div class="siteplan-field"></div>
+            <div class="siteplan-diamond"></div>
+            <div class="siteplan-gravel"></div>
+            <div class="siteplan-road"></div>
+            <div class="siteplan-arrow" id="siteplan-arrow">emergency gravel access</div>
+            <div class="siteplan-highlight" id="siteplan-highlight"
+                 style="left: 65%; bottom: 12%; width: 27%; height: 20%;"></div>
+          </div>
+
+          <div id="prophecy-stats" class="mt-5 pt-5 border-t border-gray-200 hidden">
+            <div class="text-[10px] uppercase tracking-widest text-prophecy-green font-bold mb-2">What staff got</div>
+            <div class="grid grid-cols-2 gap-y-2 gap-x-4 text-[12px]">
+              <div class="flex justify-between"><span class="text-gray-500">read the scanned plan</span><span class="text-prophecy-green font-mono">yes</span></div>
+              <div class="flex justify-between"><span class="text-gray-500">citation shows the picture</span><span class="text-prophecy-green font-mono">yes</span></div>
+              <div class="flex justify-between"><span class="text-gray-500">answer defensible in public</span><span class="text-prophecy-green font-mono">yes</span></div>
+              <div class="flex justify-between"><span class="text-gray-500">file linked</span><span class="text-prophecy-green font-mono">to the exact sheet</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Why Copilot got it wrong -->
+    <div class="mt-10 p-5 rounded-2xl bg-white/5 border border-white/10 flex flex-wrap items-center gap-4 justify-between">
+      <div class="text-cream/85 text-sm max-w-2xl">
+        <span class="font-semibold text-cream">Why Copilot missed it:</span>
+        it doesn&rsquo;t look inside scanned pages. Prophecy OCRs the drawing and shows the picture.
+      </div>
+      <a href="#s3" class="btn-ghost" style="color: #B2DB5E; border-color: rgba(178,219,94,0.35);">How citations work →</a>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ================= S3: CITATIONS ================= -->
+<section id="s3" class="relative bg-cream py-24 md:py-32 overflow-hidden">
+  <div class="absolute inset-0 dot-bg-light opacity-40 pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-8">
+    <div class="flex items-start gap-5 mb-14">
+      <div class="num-badge">3</div>
+      <div>
+        <div class="eyebrow mb-2">Citations</div>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight leading-[1.08] max-w-3xl">
+          Both cite.<br>
+          <span class="text-prophecy-green">Only one shows you where.</span>
+        </h2>
+        <p class="mt-4 text-gray-500 max-w-2xl">
+          A footnote that points to a 500-page PDF isn&rsquo;t verification. Hover the chips on the right.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8 items-stretch">
+
+      <!-- Copilot citations -->
+      <div class="fit-card copilot h-full">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-8 rounded-md bg-ms-blue text-white flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>
+          </div>
+          <div>
+            <div class="text-ms-ink font-bold text-[1.05rem]">Microsoft Copilot</div>
+            <div class="text-ms-slate text-[12px]">citations &mdash; at the bottom, by filename</div>
+          </div>
+        </div>
+
+        <!-- Example Copilot-style answer card -->
+        <div class="rounded-lg bg-white border border-slate-200 p-4 text-[13px] text-slate-700 leading-relaxed shadow-ms-card">
+          <p class="mb-3 text-slate-800">
+            The firefighters MOU provides a uniform allowance of $1,200 per year, increased from $850 under the
+            previous agreement. Recent updates include a provision for reimbursement of dry-cleaning costs.
+          </p>
+          <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mt-4 mb-2">References</div>
+          <div class="flex flex-wrap">
+            <div class="cite-bottom">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+              Firefighters_MOU_2022-2025.pdf
+            </div>
+            <div class="cite-bottom">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+              HR_Policies_Handbook.docx
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 flex items-center justify-between text-[11px] text-ms-slate font-mono">
+          <span>click-to-verify</span>
+          <span class="text-red-600 font-semibold">opens the 500-page file</span>
+        </div>
+      </div>
+
+      <!-- Prophecy citations -->
+      <div class="fit-card prophecy h-full">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-8 rounded-md bg-prophecy-green text-white flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-5 h-5" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="28" r="10" fill="#fff"/>
+              <path d="M50 42 L30 78 L42 78 L50 58 L58 78 L70 78 Z" fill="#fff"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-ink font-bold text-[1.05rem]">Prophecy Gov</div>
+            <div class="text-gray-500 text-[12px]">citations &mdash; inline, highlighted on the page</div>
+          </div>
+        </div>
+
+        <!-- Prophecy answer card -->
+        <div class="rounded-lg bg-white border border-gray-200 p-4 text-[13px] leading-relaxed shadow-card">
+          <p class="text-gray-800">
+            The firefighters MOU provides a uniform allowance of <strong>$1,200 per year</strong><span class="cite-inline" data-cite="a">1</span>,
+            increased from $850 under the 2019-2022 agreement<span class="cite-inline" data-cite="b">2</span>.
+            Recent updates include reimbursement for dry-cleaning costs<span class="cite-inline" data-cite="c">3</span>.
+          </p>
+        </div>
+
+        <!-- highlighted passage preview -->
+        <div class="mt-5 rounded-lg bg-white border border-gray-200 overflow-hidden shadow-card" id="prp-cite-preview">
+          <div class="px-4 py-2.5 bg-gray-50 border-b border-gray-200 flex items-center gap-2 text-[11px] font-mono text-gray-600">
+            <div class="flex gap-1">
+              <span class="w-2 h-2 rounded-full bg-red-300"></span>
+              <span class="w-2 h-2 rounded-full bg-yellow-300"></span>
+              <span class="w-2 h-2 rounded-full bg-green-300"></span>
+            </div>
+            <span id="prp-cite-file">Firefighters_MOU_2022-2025.pdf</span>
+            <span class="ml-auto text-gray-400" id="prp-cite-page">page 47 of 502</span>
+          </div>
+          <div class="p-4 text-[12.5px] text-gray-600 leading-[1.7] relative" id="prp-cite-body">
+            <div>Section 8.4 &mdash; Uniform Allowance</div>
+            <div class="mt-2">
+              Each sworn employee shall receive an annual uniform allowance.
+              <span class="bg-[#FFF3A3] px-1 rounded font-medium text-gray-900" id="prp-cite-hl">
+                The allowance shall be one thousand two hundred dollars ($1,200) per fiscal year, payable in July.
+              </span>
+              Allowance increases to $1,250 effective July 2025.
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 flex items-center justify-between text-[11px] text-gray-500 font-mono">
+          <span>click-to-verify</span>
+          <span class="text-prophecy-green font-semibold">the sentence lights up</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ================= S4: SIDE-BY-SIDE FIT ================= -->
+<section id="s4" class="relative bg-cream py-24 md:py-32 overflow-hidden">
+  <div class="absolute inset-0 grid-bg-light opacity-40 pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-8">
+    <div class="flex items-start gap-5 mb-14">
+      <div class="num-badge">4</div>
+      <div>
+        <div class="eyebrow mb-2">Two tools, two jobs</div>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight leading-[1.08] max-w-3xl">
+          Use them side by side.<br>
+          <span class="text-prophecy-green">Each is good at what the other isn&rsquo;t.</span>
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+
+      <!-- Copilot fits -->
+      <div class="fit-card copilot">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-md bg-ms-blue text-white flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>
+          </div>
+          <div>
+            <div class="text-ms-ink font-bold">Use Copilot for…</div>
+            <div class="text-ms-slate text-xs">inside-the-Office work</div>
+          </div>
+        </div>
+        <div class="space-y-0">
+          <div class="fit-row"><span class="fit-dot copilot-yes">✓</span><span>Email replies and Teams chat summaries.</span></div>
+          <div class="fit-row"><span class="fit-dot copilot-yes">✓</span><span>PowerPoint, Excel formulas, Word drafts.</span></div>
+          <div class="fit-row"><span class="fit-dot copilot-yes">✓</span><span>Catching up on a Teams meeting you missed.</span></div>
+          <div class="fit-row"><span class="fit-dot no">—</span><span class="text-slate-500">Questions about your council&rsquo;s long record.</span></div>
+          <div class="fit-row"><span class="fit-dot no">—</span><span class="text-slate-500">Scanned plans, permits, or meeting videos.</span></div>
+        </div>
+      </div>
+
+      <!-- Prophecy fits -->
+      <div class="fit-card prophecy">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-md bg-prophecy-green text-white flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="28" r="10" fill="#fff"/>
+              <path d="M50 42 L30 78 L42 78 L50 58 L58 78 L70 78 Z" fill="#fff"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-ink font-bold">Use Prophecy for…</div>
+            <div class="text-gray-500 text-xs">about-the-city work</div>
+          </div>
+        </div>
+        <div class="space-y-0">
+          <div class="fit-row"><span class="fit-dot yes">✓</span><span>Drafting staff reports in your city&rsquo;s tone.</span></div>
+          <div class="fit-row"><span class="fit-dot yes">✓</span><span>FOIA triage across decades of records.</span></div>
+          <div class="fit-row"><span class="fit-dot yes">✓</span><span>Class &amp; comp benchmarks from public job postings.</span></div>
+          <div class="fit-row"><span class="fit-dot yes">✓</span><span>Meeting prep with the exact quote and video timestamp.</span></div>
+          <div class="fit-row"><span class="fit-dot yes">✓</span><span>Reads scanned plans, permits, and handwritten forms.</span></div>
+          <div class="fit-row"><span class="fit-dot yes">✓</span><span>Every answer cited to the sentence or the picture.</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ================= S5: PRICING ================= -->
+<section id="s5" class="relative bg-dark-green text-cream py-24 md:py-32 overflow-hidden">
+  <div class="absolute inset-0 grid-bg-dark opacity-70 pointer-events-none"></div>
+  <div class="absolute top-0 left-0 w-[45%] h-[55%] pointer-events-none"
+       style="background: radial-gradient(circle at top left, rgba(178,219,94,0.1), transparent 65%);"></div>
+
+  <div class="relative max-w-7xl mx-auto px-8">
+    <div class="flex items-start gap-5 mb-12">
+      <div class="num-badge">5</div>
+      <div>
+        <div class="eyebrow eyebrow-inv mb-2">Pricing</div>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight leading-[1.08] text-cream max-w-3xl">
+          Per seat.<br>
+          <span class="text-lime-brand">Or once, for all of you.</span>
+        </h2>
+        <p class="mt-4 text-cream/60 max-w-2xl">
+          Drag the slider.
+        </p>
+      </div>
+    </div>
+
+    <!-- Seat slider -->
+    <div class="p-6 rounded-2xl bg-white/5 border border-white/10 mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="text-[11px] uppercase tracking-widest font-bold text-lime-brand/80">Staff who get an AI assistant</div>
+        <div class="text-cream/70 text-[12px] font-mono">
+          <span id="seat-count" class="text-cream font-bold text-lg">60</span> people
+        </div>
+      </div>
+      <input type="range" min="10" max="250" value="60" step="10" id="seat-slider"
+             class="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-lime-brand">
+      <div class="mt-3 flex flex-wrap items-center gap-1.5" id="seat-row">
+        <!-- seats injected by JS -->
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+
+      <!-- Copilot price pane -->
+      <div class="rounded-2xl bg-white/5 border border-white/10 overflow-hidden">
+        <div class="px-6 py-4 border-b border-white/10 bg-white/5 flex items-center gap-3">
+          <div class="w-8 h-8 rounded-md bg-ms-blue text-white flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>
+          </div>
+          <div>
+            <div class="font-bold text-cream">Microsoft Copilot</div>
+            <div class="text-[11px] text-cream/55">per-user add-on to M365</div>
+          </div>
+          <div class="ml-auto text-[11px] text-cream/40 font-mono">$30 / user / month</div>
+        </div>
+
+        <div class="p-6">
+          <div class="text-[10px] uppercase tracking-widest text-cream/50 font-bold mb-3">Your annual cost</div>
+          <div class="space-y-2.5 text-[13px]">
+            <div class="flex items-start justify-between gap-4 py-1.5">
+              <div>
+                <div class="text-cream/90">Copilot for Microsoft 365</div>
+                <div class="text-[10px] text-cream/50 font-mono">$360/user/year · <span id="copilot-seat-echo">60</span> seats</div>
+              </div>
+              <span class="font-mono text-cream font-semibold" id="copilot-subtotal">$21,600</span>
+            </div>
+            <div class="flex items-start justify-between gap-4 py-1.5">
+              <div>
+                <div class="text-cream/90">Each new hire</div>
+                <div class="text-[10px] text-cream/50 font-mono">+$360 each time</div>
+              </div>
+              <span class="font-mono text-amber-300">meter keeps running</span>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-baseline justify-between">
+            <div class="text-[11px] uppercase tracking-widest text-cream/60 font-semibold">Year 1 total</div>
+            <div class="text-3xl font-bold text-cream font-mono" id="copilot-total">$21,600</div>
+          </div>
+
+          <div class="mt-5 pt-5 border-t border-white/10 text-[12px] text-cream/70">
+            Still can&rsquo;t read scanned records, cite to the sentence, or search meeting videos.
+          </div>
+        </div>
+      </div>
+
+      <!-- Prophecy price pane -->
+      <div class="rounded-2xl bg-gradient-to-br from-prophecy-green to-dark-green-edge text-cream border border-lime-brand/25 overflow-hidden relative">
+        <div class="absolute -right-20 -top-20 w-64 h-64 rounded-full pointer-events-none"
+             style="background: radial-gradient(circle, rgba(178,219,94,0.25), transparent 65%);"></div>
+        <div class="px-6 py-4 border-b border-white/10 bg-dark-green/40 flex items-center gap-3 relative">
+          <div class="w-8 h-8 rounded-md bg-lime-brand text-dark-green flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-5 h-5" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="28" r="10" fill="#02291F"/>
+              <path d="M50 42 L30 78 L42 78 L50 58 L58 78 L70 78 Z" fill="#02291F"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-bold text-cream">Prophecy Gov</div>
+            <div class="text-[11px] text-cream/60">one price for the whole city</div>
+          </div>
+          <div class="ml-auto text-[11px] text-lime-brand/70 font-mono">flat annual fee</div>
+        </div>
+
+        <div class="p-6 relative">
+          <div class="text-[10px] uppercase tracking-widest text-lime-brand/80 font-bold mb-3">Your annual cost</div>
+          <div class="space-y-2.5 text-[13px]">
+            <div class="flex justify-between py-1.5"><span>Every department, every role</span><span class="font-mono">included</span></div>
+            <div class="flex justify-between py-1.5"><span><span id="prp-seat-echo">60</span> seats (or 600 &mdash; same price)</span><span class="font-mono">included</span></div>
+            <div class="flex justify-between py-1.5"><span>Unlimited questions and drafts</span><span class="font-mono">included</span></div>
+            <div class="flex justify-between py-1.5"><span>OCR, meeting videos, cross-checks, citations</span><span class="font-mono">included</span></div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-baseline justify-between">
+            <div class="text-[11px] uppercase tracking-widest text-lime-brand/70 font-semibold">Year 1 total</div>
+            <div class="text-3xl font-bold text-cream font-mono">one flat fee</div>
+          </div>
+          <div class="mt-1 text-[11px] text-cream/60 text-right">scales with city size, not with usage</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-dark-green text-cream/60 py-12 border-t border-white/5">
+  <div class="max-w-7xl mx-auto px-8 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-2.5">
+      <div class="brand-logo" style="width:28px;height:28px;border-radius:7px;">
+        <svg viewBox="0 0 100 100" class="w-5 h-5" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="28" r="10" fill="#fff"/>
+          <path d="M50 42 L30 78 L42 78 L50 58 L58 78 L70 78 Z" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="text-cream/90 text-sm font-semibold">Prophecy <span class="text-light-green">Gov</span></div>
+    </div>
+    <div class="text-xs">AI rooted in your city&rsquo;s own files.</div>
+  </div>
+</footer>
+
+<!-- ================ MOTION + interactivity ================ -->
+<script type="module">
+/* =========================================================
+ * Shared helpers
+ * =======================================================*/
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function anim(el, keyframes, opts = {}) {
+  const o = Object.assign(
+    { duration: 450, easing: "cubic-bezier(0.2, 0.8, 0.25, 1)", fill: "forwards" },
+    opts
+  );
+  if (!el) return { finished: Promise.resolve() };
+  return el.animate(keyframes, o);
+}
+
+function animateMany(els, keyframes, opts = {}, staggerMs = 0) {
+  const out = [];
+  Array.from(els).forEach((el, i) => {
+    out.push(anim(el, keyframes, Object.assign({}, opts, { delay: (opts.delay || 0) + i * staggerMs })));
+  });
+  return Promise.all(out.map(a => a.finished.catch(() => {})));
+}
+
+function onceVisible(selOrEl, cb, threshold = 0.2) {
+  const els = typeof selOrEl === "string" ? document.querySelectorAll(selOrEl) : [selOrEl];
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { obs.unobserve(e.target); cb(e.target); }
+    });
+  }, { threshold });
+  Array.from(els).forEach(el => el && obs.observe(el));
+}
+
+/* =========================================================
+ * Shared: fade-up reveals
+ * =======================================================*/
+document.querySelectorAll('[data-anim="fade-up"]').forEach((el, i) => {
+  onceVisible(el, (target) => {
+    anim(target,
+      [{ opacity: 0, transform: "translateY(30px)" },
+       { opacity: 1, transform: "translateY(0)" }],
+      { duration: 800, delay: 80 * i, easing: "cubic-bezier(0.2, 0.8, 0.25, 1)" }
+    );
+  });
+});
+
+/* =========================================================
+ * HERO — M365 ribbon + Prophecy stack reveal
+ * =======================================================*/
+(function hero() {
+  // The 6 M365 app tiles - recognizable brand icons in Microsoft's color
+  const MS_APPS = [
+    { name: "Outlook",    color: "#0078D4", initial: "O" },
+    { name: "Teams",      color: "#5059C9", initial: "T" },
+    { name: "Word",       color: "#2B579A", initial: "W" },
+    { name: "Excel",      color: "#217346", initial: "X" },
+    { name: "PowerPoint", color: "#B7472A", initial: "P" },
+    { name: "OneDrive",   color: "#094AB2", initial: "O" },
+  ];
+
+  const ribbon = document.getElementById("hero-ms-ribbon");
+  if (ribbon) {
+    MS_APPS.forEach((app, i) => {
+      const t = document.createElement("div");
+      t.className = "relative flex flex-col items-center justify-center gap-1";
+      t.style.opacity = "0";
+      t.innerHTML = `
+        <div class="w-10 h-10 rounded-[8px] flex items-center justify-center font-bold text-white text-sm shadow-md"
+             style="background: ${app.color}; box-shadow: 0 2px 8px ${app.color}55;">
+          ${app.initial}
+        </div>
+        <div class="text-[8.5px] text-cream/60 font-medium">${app.name}</div>`;
+      ribbon.appendChild(t);
+    });
+
+    animateMany(ribbon.querySelectorAll("div.relative"),
+      [{ opacity: 0, transform: "translateY(8px) scale(0.85)" },
+       { opacity: 1, transform: "translateY(0) scale(1)" }],
+      { duration: 480, delay: 300, easing: "cubic-bezier(0.2, 1.3, 0.4, 1)" }, 65);
+  }
+
+  const stack = document.getElementById("hero-prp-stack");
+  if (stack) {
+    const layers = stack.querySelectorAll(":scope > div");
+    layers.forEach(l => { l.style.opacity = "0"; });
+    animateMany(layers,
+      [{ opacity: 0, transform: "translateX(-20px)" },
+       { opacity: 1, transform: "translateX(0)" }],
+      { duration: 600, delay: 500, easing: "cubic-bezier(0.2, 0.9, 0.25, 1)" }, 95);
+  }
+})();
+
+/* =========================================================
+ * S1 — What each one sees
+ * =======================================================*/
+(function scope() {
+  // Copilot tile grid — Microsoft 365 surfaces
+  const MS_TILES = [
+    { name: "Outlook email",    detail: "Subject lines, body text, attachments in your inbox.",                     color: "#0078D4" },
+    { name: "Teams chats",      detail: "Messages, channel posts, meeting recordings (last 30 days).",             color: "#5059C9" },
+    { name: "Word docs",        detail: "Everything on your OneDrive and SharePoint that&rsquo;s been saved.",          color: "#2B579A" },
+    { name: "Excel sheets",     detail: "Cells, formulas, and named ranges in your .xlsx files.",                   color: "#217346" },
+    { name: "PowerPoint",       detail: "Slides and speaker notes in your decks.",                                   color: "#B7472A" },
+    { name: "OneNote",          detail: "Your notebook pages and sections.",                                         color: "#7719AA" },
+    { name: "Loop pages",       detail: "Microsoft&rsquo;s newer collab canvases.",                                      color: "#3B5FD8" },
+    { name: "SharePoint sites", detail: "Whatever staff uploaded to SharePoint intranet pages.",                     color: "#0078D4" },
+    { name: "Calendar",         detail: "Meeting titles, attendees, and descriptions.",                               color: "#0078D4" },
+  ];
+
+  const msGrid = document.getElementById("ms-tile-grid");
+  if (msGrid) {
+    MS_TILES.forEach(t => {
+      const tile = document.createElement("div");
+      tile.className = "ms-tile p-3 cursor-default";
+      tile.innerHTML = `
+        <div class="w-7 h-7 rounded-md flex items-center justify-center mb-2 text-white text-[11px] font-bold"
+             style="background: ${t.color}; box-shadow: 0 2px 6px ${t.color}44;">
+          ${t.name.split(' ')[0][0].toUpperCase()}
+        </div>
+        <div class="font-semibold text-ms-ink text-[11px] leading-tight">${t.name}</div>
+        <div class="text-ms-slate text-[10px] mt-1 leading-snug">${t.detail}</div>`;
+      msGrid.appendChild(tile);
+    });
+
+    onceVisible(msGrid, () => {
+      animateMany(msGrid.querySelectorAll(".ms-tile"),
+        [{ opacity: 0, transform: "translateY(8px) scale(0.92)" },
+         { opacity: 1, transform: "translateY(0) scale(1)" }],
+        { duration: 420, easing: "cubic-bezier(0.2, 0.9, 0.3, 1)" }, 55);
+    }, 0.2);
+  }
+
+  // Prophecy tile grid — the messy local gov stuff
+  const PRP_TILES = [
+    { name: "Scanned PDFs",   detail: "OCR&rsquo;d &mdash; even the 1974 site plans.",              since: "1970s",   color: "#B2DB5E" },
+    { name: "Meeting videos", detail: "Transcribed and searchable by speaker.",           since: "2015",    color: "#B2DB5E" },
+    { name: "Council minutes",detail: "Motions, votes, and amendments tagged.",           since: "1950",    color: "#C8E88A" },
+    { name: "Staff reports",  detail: "Cross-checked against minutes.",                    since: "1998",    color: "#C8E88A" },
+    { name: "Site plans",     detail: "Arrows, labels, and hand markups read visually.",   since: "1974",    color: "#D4F076" },
+    { name: "Budget files",   detail: "Line-by-line &mdash; every fund, every year.",          since: "1980",    color: "#D4F076" },
+    { name: "Municipal code", detail: "Every section, every amendment.",                    since: "living",  color: "#CCE5CD" },
+    { name: "MOUs &amp; policies",detail: "500 pages? No problem. We index the clauses.",       since: "active",  color: "#CCE5CD" },
+    { name: "Permits &amp; forms",detail: "Handwritten ones too.",                              since: "2001",    color: "#CCE5CD" },
+  ];
+
+  const prpGrid = document.getElementById("prp-tile-grid");
+  if (prpGrid) {
+    PRP_TILES.forEach(t => {
+      const tile = document.createElement("div");
+      tile.className = "prophecy-file p-3 cursor-default";
+      tile.innerHTML = `
+        <div class="flex items-center gap-1.5 mb-2">
+          <div class="w-2 h-2 rounded-full" style="background: ${t.color};"></div>
+          <div class="text-[9px] font-mono uppercase tracking-widest text-lime-brand/70">since ${t.since}</div>
+        </div>
+        <div class="font-semibold text-cream text-[11px] leading-tight">${t.name}</div>
+        <div class="text-cream/55 text-[10px] mt-1 leading-snug">${t.detail}</div>`;
+      prpGrid.appendChild(tile);
+    });
+
+    onceVisible(prpGrid, () => {
+      animateMany(prpGrid.querySelectorAll(".prophecy-file"),
+        [{ opacity: 0, transform: "translateY(8px) scale(0.92)" },
+         { opacity: 1, transform: "translateY(0) scale(1)" }],
+        { duration: 420, easing: "cubic-bezier(0.2, 0.9, 0.3, 1)" }, 55);
+    }, 0.2);
+  }
+})();
+
+/* =========================================================
+ * S2 — The gravel test
+ * =======================================================*/
+(function gravelTest() {
+  const QUERY = "Will there be emergency gravel access at the new baseball fields on Westside?";
+  const queryEl = document.getElementById("gravel-query");
+  const runBtn = document.getElementById("gravel-run");
+  const msOut = document.getElementById("copilot-output");
+  const prpOut = document.getElementById("prophecy-output");
+  const msStats = document.getElementById("copilot-stats");
+  const prpStats = document.getElementById("prophecy-stats");
+  const siteplan = document.getElementById("siteplan");
+  const highlight = document.getElementById("siteplan-highlight");
+  const arrow = document.getElementById("siteplan-arrow");
+  if (!queryEl) return;
+
+  // Style pipe pills
+  document.querySelectorAll(".pipe-pill").forEach(p => {
+    p.style.cssText = `padding: 2px 8px; border-radius: 4px; background: #f1f5f9;
+                        color: #64748b; transition: all 0.3s; font-weight: 500;`;
+  });
+
+  let running = false;
+
+  async function typeInto(el, text, speed = 18) {
+    el.textContent = "";
+    el.classList.add("typing-cursor");
+    for (let i = 0; i < text.length; i++) {
+      el.textContent += text[i];
+      await sleep(speed + Math.random() * 12);
+    }
+    el.classList.remove("typing-cursor");
+  }
+
+  async function streamHTML(el, html, speed = 7) {
+    el.innerHTML = "";
+    const temp = document.createElement("div");
+    temp.innerHTML = html;
+    const nodes = Array.from(temp.childNodes);
+    for (const n of nodes) await streamNode(el, n, speed);
+  }
+  async function streamNode(target, node, speed) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const chunk = document.createTextNode("");
+      target.appendChild(chunk);
+      for (const ch of node.textContent) {
+        chunk.textContent += ch;
+        if (ch.match(/\S/)) await sleep(speed + Math.random()*6);
+      }
+      return;
+    }
+    if (node.nodeType === Node.ELEMENT_NODE) {
+      const clone = node.cloneNode(false);
+      target.appendChild(clone);
+      for (const child of Array.from(node.childNodes)) {
+        await streamNode(clone, child, speed);
+      }
+    }
+  }
+
+  async function run() {
+    if (running) return;
+    running = true;
+    runBtn.disabled = true; runBtn.style.opacity = 0.5;
+
+    queryEl.textContent = "";
+    msOut.innerHTML = "";
+    prpOut.innerHTML = "";
+    msStats.classList.add("hidden");
+    prpStats.classList.add("hidden");
+    siteplan.style.opacity = 0;
+    highlight.style.opacity = 0;
+    arrow.style.opacity = 0;
+    document.querySelectorAll(".pipe-pill").forEach(p => {
+      p.style.background = "#f1f5f9"; p.style.color = "#64748b";
+    });
+
+    await typeInto(queryEl, QUERY);
+    await sleep(400);
+
+    const msTask = (async () => {
+      const html = `
+        <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-2">Copilot · searching M365…</div>
+        <p>I don&rsquo;t have specific information about emergency gravel access for the new baseball fields at Westside.
+        Based on standard site plan conventions, baseball field developments typically don&rsquo;t include emergency
+        gravel access unless explicitly required by the fire code. I&rsquo;d recommend reviewing the project&rsquo;s site
+        plan document directly.</p>
+        <p class="mt-3 text-[12px] text-slate-500 italic">
+          I searched your OneDrive, SharePoint, and Teams. The file <span class="mono text-slate-700">Westside_Site_Plan_2019.pdf</span>
+          is indexed in SharePoint but appears to be a scanned document &mdash; I wasn&rsquo;t able to read its contents directly.
+        </p>
+        <div class="mt-3 p-3 rounded-md bg-amber-50 border border-amber-200 text-[12px] text-amber-900">
+          <span class="font-semibold">⚠ Staff takeaway:</span> the answer is wrong. The plan does include a gravel access,
+          clearly labeled on sheet A-2. Copilot didn&rsquo;t open the scan.
+        </div>`;
+      await streamHTML(msOut, html);
+      msStats.classList.remove("hidden");
+      anim(msStats, [{ opacity: 0, transform: "translateY(10px)" },
+                     { opacity: 1, transform: "translateY(0)" }], { duration: 400 });
+    })();
+
+    const prpTask = (async () => {
+      const steps = ["read", "parse", "highlight"];
+      for (const step of steps) {
+        const pill = document.querySelector(`.pipe-pill[data-step="${step}"]`);
+        if (pill) { pill.style.background = "#116911"; pill.style.color = "#B2DB5E"; }
+        await sleep(400);
+      }
+
+      const html = `
+        <div class="text-[10px] font-mono uppercase tracking-widest text-prophecy-green mb-2">Prophecy · OCR&rsquo;d the scan · found the label</div>
+        <p>
+          <strong>Yes.</strong> The Westside site plan (sheet A-2, prepared 2019) includes an emergency
+          gravel access running along the southeast corner of the field, connecting to the service road.
+          It&rsquo;s hand-labeled on the drawing.
+        </p>
+        <p class="mt-2 text-[12px] text-gray-600">
+          The access was added per the fire marshal&rsquo;s conditions of approval at the May 14 2019 Planning Commission meeting.
+        </p>`;
+      await streamHTML(prpOut, html);
+      await sleep(200);
+
+      // Reveal site plan
+      anim(siteplan, [{ opacity: 0, transform: "translateY(12px) scale(0.98)" },
+                      { opacity: 1, transform: "translateY(0) scale(1)" }], { duration: 600 });
+      siteplan.style.opacity = 1;
+      await sleep(500);
+
+      // Reveal highlight and arrow
+      highlight.style.opacity = 1;
+      anim(highlight,
+        [{ opacity: 0, transform: "scale(1.15)" },
+         { opacity: 1, transform: "scale(1)" }],
+        { duration: 450, easing: "cubic-bezier(0.2, 1.2, 0.4, 1)" });
+      // pulse forever
+      highlight.animate(
+        [{ boxShadow: "0 0 0 4px rgba(178,219,94,0.35), 0 0 18px rgba(178,219,94,0.55)" },
+         { boxShadow: "0 0 0 6px rgba(178,219,94,0.15), 0 0 24px rgba(178,219,94,0.75)" },
+         { boxShadow: "0 0 0 4px rgba(178,219,94,0.35), 0 0 18px rgba(178,219,94,0.55)" }],
+        { duration: 2200, iterations: Infinity, easing: "ease-in-out", delay: 450 }
+      );
+
+      await sleep(350);
+      arrow.style.opacity = 1;
+      anim(arrow,
+        [{ opacity: 0, transform: "translateX(8px)" },
+         { opacity: 1, transform: "translateX(0)" }],
+        { duration: 500 });
+
+      prpStats.classList.remove("hidden");
+      anim(prpStats, [{ opacity: 0, transform: "translateY(10px)" },
+                      { opacity: 1, transform: "translateY(0)" }], { duration: 400 });
+    })();
+
+    await Promise.all([msTask, prpTask]);
+
+    running = false;
+    runBtn.disabled = false;
+    runBtn.style.opacity = 1;
+  }
+
+  runBtn.addEventListener("click", run);
+  queryEl.textContent = QUERY;
+
+  let autoRan = false;
+  onceVisible("#s2", () => {
+    if (autoRan) return;
+    autoRan = true;
+    setTimeout(() => run().catch(() => {}), 500);
+  }, 0.25);
+})();
+
+/* =========================================================
+ * S3 — Citations (cards entrance + hover effect)
+ * =======================================================*/
+(function citations() {
+  onceVisible("#s3", () => {
+    animateMany(document.querySelectorAll("#s3 .fit-card"),
+      [{ opacity: 0, transform: "translateY(20px)" },
+       { opacity: 1, transform: "translateY(0)" }],
+      { duration: 600, easing: "cubic-bezier(0.2, 0.8, 0.25, 1)" }, 150);
+  }, 0.2);
+
+  // Hover on any citation chip pulses the highlighted sentence
+  const chips = document.querySelectorAll("#s3 .cite-inline");
+  const hl = document.getElementById("prp-cite-hl");
+  const body = document.getElementById("prp-cite-body");
+  const CITES = {
+    a: { file: "Firefighters_MOU_2022-2025.pdf", page: "page 47 of 502",
+         body: `<div>Section 8.4 — Uniform Allowance</div>
+                <div class="mt-2">Each sworn employee shall receive an annual uniform allowance.
+                <span class="bg-[#FFF3A3] px-1 rounded font-medium text-gray-900">
+                  The allowance shall be one thousand two hundred dollars ($1,200) per fiscal year, payable in July.
+                </span> Allowance increases to $1,250 effective July 2025.</div>` },
+    b: { file: "Firefighters_MOU_2019-2022.pdf", page: "page 42 of 478",
+         body: `<div>Section 8.4 — Uniform Allowance</div>
+                <div class="mt-2">Each sworn employee shall receive an annual uniform allowance.
+                <span class="bg-[#FFF3A3] px-1 rounded font-medium text-gray-900">
+                  The allowance shall be eight hundred fifty dollars ($850) per fiscal year, payable in July.
+                </span></div>` },
+    c: { file: "Firefighters_MOU_2022-2025.pdf", page: "page 48 of 502",
+         body: `<div>Section 8.5 — Dry-Cleaning Reimbursement</div>
+                <div class="mt-2">Sworn employees may submit receipts for
+                <span class="bg-[#FFF3A3] px-1 rounded font-medium text-gray-900">
+                  dry-cleaning of uniforms, up to $200 per fiscal year, reimbursable through petty cash.
+                </span></div>` },
+  };
+  const fileEl = document.getElementById("prp-cite-file");
+  const pageEl = document.getElementById("prp-cite-page");
+  chips.forEach(c => {
+    c.addEventListener("mouseenter", () => {
+      const src = CITES[c.dataset.cite];
+      if (!src) return;
+      fileEl.textContent = src.file;
+      pageEl.textContent = src.page;
+      body.innerHTML = src.body;
+    });
+  });
+})();
+
+/* =========================================================
+ * S4 — Fit cards reveal
+ * =======================================================*/
+(function fit() {
+  onceVisible("#s4", () => {
+    animateMany(document.querySelectorAll("#s4 .fit-card"),
+      [{ opacity: 0, transform: "translateY(20px)" },
+       { opacity: 1, transform: "translateY(0)" }],
+      { duration: 600, easing: "cubic-bezier(0.2, 0.8, 0.25, 1)" }, 150);
+    animateMany(document.querySelectorAll("#s4 .fit-row"),
+      [{ opacity: 0, transform: "translateX(-6px)" },
+       { opacity: 1, transform: "translateX(0)" }],
+      { duration: 350, delay: 300 }, 45);
+  }, 0.15);
+})();
+
+/* =========================================================
+ * S5 — Pricing slider
+ * =======================================================*/
+(function pricing() {
+  const slider = document.getElementById("seat-slider");
+  const seatRow = document.getElementById("seat-row");
+  const seatCount = document.getElementById("seat-count");
+  const copilotSub = document.getElementById("copilot-subtotal");
+  const copilotTotal = document.getElementById("copilot-total");
+  const copilotEcho = document.getElementById("copilot-seat-echo");
+  const prpEcho = document.getElementById("prp-seat-echo");
+  if (!slider) return;
+
+  const MAX_VISIBLE_SEATS = 30; // we don't render 250 little chairs - just 30 that fill proportionally
+  for (let i = 0; i < MAX_VISIBLE_SEATS; i++) {
+    const s = document.createElement("div");
+    s.className = "ms-seat";
+    seatRow.appendChild(s);
+  }
+
+  function fmtMoney(n) {
+    return "$" + n.toLocaleString("en-US");
+  }
+
+  function render() {
+    const count = parseInt(slider.value, 10);
+    seatCount.textContent = count;
+    copilotEcho.textContent = count;
+    prpEcho.textContent = count;
+
+    const fillCount = Math.round((count / 250) * MAX_VISIBLE_SEATS);
+    const seats = seatRow.querySelectorAll(".ms-seat");
+    seats.forEach((s, i) => {
+      if (i < fillCount) s.classList.add("active");
+      else s.classList.remove("active");
+    });
+
+    const subtotal = count * 360;
+    copilotSub.textContent = fmtMoney(subtotal);
+    // animate the total counter
+    const prev = parseInt(copilotTotal.dataset.prev || "0", 10);
+    const end = subtotal;
+    copilotTotal.dataset.prev = String(end);
+    const steps = 14;
+    let i = 0;
+    if (copilotTotal._timer) clearInterval(copilotTotal._timer);
+    copilotTotal._timer = setInterval(() => {
+      i++;
+      const t = Math.min(1, i / steps);
+      const eased = t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+      const v = Math.round(prev + (end - prev) * eased);
+      copilotTotal.textContent = fmtMoney(v);
+      if (i >= steps) { clearInterval(copilotTotal._timer); copilotTotal.textContent = fmtMoney(end); }
+    }, 24);
+  }
+
+  slider.addEventListener("input", render);
+  render();
+
+  // Reveal on scroll
+  onceVisible("#s5", () => {
+    animateMany(seatRow.querySelectorAll(".ms-seat.active"),
+      [{ opacity: 0, transform: "translateY(-6px) scale(0.8)" },
+       { opacity: 1, transform: "translateY(0) scale(1)" }],
+      { duration: 350, easing: "cubic-bezier(0.2, 1.2, 0.4, 1)" }, 35);
+  }, 0.15);
+})();
+
+</script>
+
+</body>
+</html>
